@@ -16,6 +16,10 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Identidad de la aplicación
+
+Configura `NEXT_PUBLIC_APP_NAME` y `NEXT_PUBLIC_APP_DESCRIPTION` en `.env.local` para personalizar el nombre y la descripción que aparecen en la interfaz y los metadatos. Si no se definen, se usan `Nexo` y `Acceso seguro a la plataforma`.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 ## Learn More

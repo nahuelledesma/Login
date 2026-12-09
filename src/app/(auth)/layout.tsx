@@ -1,13 +1,20 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { siteConfig } from "../../config/site";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <main className="auth-layout min-h-svh">
       <aside className="auth-aside">
-        <Link aria-label="Nexo, inicio" className="brand-lockup" href="/">
-          <span aria-hidden="true" className="brand-symbol">N</span>
-          <span>Nexo</span>
+        <Link
+          aria-label={`${siteConfig.name}, inicio`}
+          className="brand-lockup"
+          href="/"
+        >
+          <span aria-hidden="true" className="brand-symbol">
+            {siteConfig.name.charAt(0).toUpperCase()}
+          </span>
+          <span>{siteConfig.name}</span>
         </Link>
 
         <div className="auth-aside-copy">
@@ -18,7 +25,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
             <em>avanzar.</em>
           </h2>
           <p className="auth-aside-description">
-            Accede a tu espacio personal de forma segura y continúa donde lo dejaste.
+            {siteConfig.description}
           </p>
         </div>
 

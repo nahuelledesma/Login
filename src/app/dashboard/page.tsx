@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { signOut } from "../../actions/auth";
 import { createClient } from "../../lib/supabase/server";
 import { redirect } from "next/navigation";
+import { siteConfig } from "../../config/site";
 
 export default function DashboardPage() {
   return (
@@ -65,9 +66,15 @@ async function DashboardContent() {
   return (
     <div className="dashboard-shell">
       <header className="dashboard-header">
-        <Link aria-label="Nexo, inicio" className="brand-lockup" href="/">
-          <span aria-hidden="true" className="brand-symbol">N</span>
-          <span>Nexo</span>
+        <Link
+          aria-label={`${siteConfig.name}, inicio`}
+          className="brand-lockup"
+          href="/"
+        >
+          <span aria-hidden="true" className="brand-symbol">
+            {siteConfig.name.charAt(0).toUpperCase()}
+          </span>
+          <span>{siteConfig.name}</span>
         </Link>
         <form action={signOut}>
           <button className="dashboard-signout" type="submit">
@@ -82,11 +89,13 @@ async function DashboardContent() {
           Hola{displayName ? `, ${displayName}` : ""}.
         </h1>
         <p className="dashboard-intro">
-          Tu cuenta está lista. Desde aquí puedes continuar en tu workspace personal.
+          {siteConfig.description}
         </p>
 
         <section aria-labelledby="workspace-heading" className="workspace-row">
-          <span aria-hidden="true" className="workspace-mark">N</span>
+          <span aria-hidden="true" className="workspace-mark">
+            {siteConfig.name.charAt(0).toUpperCase()}
+          </span>
           <div className="workspace-copy">
             <p className="workspace-label">WORKSPACE PERSONAL</p>
             <h2 className="workspace-name" id="workspace-heading">
