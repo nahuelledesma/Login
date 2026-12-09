@@ -106,6 +106,7 @@ export async function signInWithGoogle(
     provider: "google",
     options: {
       redirectTo: getAuthCallbackRedirect("/dashboard"),
+      queryParams: { prompt: "select_account" },
       skipBrowserRedirect: true,
     },
   });

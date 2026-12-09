@@ -56,6 +56,23 @@ test("successful login does not store tokens in localStorage", async ({ page }) 
   expect(storage.containsJwt).toBe(false);
 });
 
+test("inactive users are signed out after 30 minutes", async ({ page }) => {
+  const email = process.env.E2E_LOGIN_EMAIL;
+  const password = process.env.E2E_LOGIN_PASSWORD;
+  test.skip(!email || !password, "Configure E2E_LOGIN_EMAIL and E2E_LOGIN_PASSWORD");
+  if (!email || !password) return;
+
+  await page.clock.install();
+  await page.goto("/login");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Contraseña").fill(password);
+  await page.getByRole("button", { name: "Iniciar sesión" }).click();
+  await expect(page).toHaveURL(/\/dashboard(?:\/|$)/);
+
+  await page.clock.fastForward(30 * 60 * 1000);
+  await expect(page).toHaveURL(/\/login$/);
+});
+
 test("dashboard redirects visitors without a session to login", async ({ page }) => {
   const config = readSupabaseConfig();
   test.skip(!config, "Configure NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY");
